@@ -28,7 +28,7 @@ public class CorsConfig {
             @Override
             public void addResourceHandlers(ResourceHandlerRegistry registry) {
                 registry.addResourceHandler("/uploads/**")
-                        .addResourceLocations("file:///C:/Users/DELL/OneDrive/Desktop/student-portfolio-backend/uploads/");
+                        .addResourceLocations("file:uploads/");
             }
         };
     }
