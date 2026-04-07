@@ -15,14 +15,12 @@ import com.klu.service.ProjectService;
 
 @RestController
 @RequestMapping("/api/projects")
-@CrossOrigin(origins = "http://localhost:5173")
 public class ProjectController {
 
     @Autowired
     private ProjectService projectService;
 
-    private final String uploadDir = "C:/Users/DELL/OneDrive/Desktop/student-portfolio-backend/uploads/";
-
+    private final String uploadDir = System.getProperty("user.dir") + File.separator + "uploads";
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Project createProject(
@@ -34,15 +32,14 @@ public class ProjectController {
             @RequestParam("file") MultipartFile file
     ) throws IOException {
 
-    	File dir = new File(uploadDir);
-    	if (!dir.exists()) {
-    	    dir.mkdirs();
-    	}
+        File dir = new File(uploadDir);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
 
-    	String savedFileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
-    	File savedFile = new File(dir, savedFileName);
-    	file.transferTo(savedFile);
-
+        String savedFileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        File savedFile = new File(dir, savedFileName);
+        file.transferTo(savedFile);
 
         Project project = new Project();
         project.setTitle(title);
@@ -51,7 +48,7 @@ public class ProjectController {
         project.setStudentEmail(studentEmail);
         project.setAssignedAdmin(assignedAdmin);
         project.setFileName(file.getOriginalFilename());
-        project.setFileUrl("http://localhost:8080/uploads/" + savedFileName);
+        project.setFileUrl("/uploads/" + savedFileName);
         project.setStatus("pending");
         project.setFeedback("");
         project.setMarks(null);
@@ -101,11 +98,11 @@ public class ProjectController {
         }
 
         String savedFileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
-        File savedFile = new File(uploadDir + savedFileName);
+        File savedFile = new File(dir, savedFileName);
         file.transferTo(savedFile);
 
         existing.setFileName(file.getOriginalFilename());
-        existing.setFileUrl("http://localhost:8080/uploads/" + savedFileName);
+        existing.setFileUrl("/uploads/" + savedFileName);
 
         return projectService.updateProject(existing);
     }
