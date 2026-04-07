@@ -9,7 +9,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5176")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5176",
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://fullstack-production-f52c.up.railway.app"
+    },
+    allowedHeaders = "*",
+    methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, RequestMethod.OPTIONS}
+)
 public class AuthController {
 
     @Autowired
@@ -25,7 +34,6 @@ public class AuthController {
         return userService.login(user.getEmail(), user.getPassword());
     }
 
-    // ✅ NEW API (GET ALL ADMINS)
     @GetMapping("/admins")
     public List<User> getAdmins() {
         return userService.getAdmins();
