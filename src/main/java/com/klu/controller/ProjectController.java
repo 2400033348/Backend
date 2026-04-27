@@ -15,6 +15,16 @@ import com.klu.service.ProjectService;
 
 @RestController
 @RequestMapping("/api/projects")
+@CrossOrigin(
+    origins = {
+        "http://localhost:5176",
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://fullstack-production-f52c.up.railway.app"
+    },
+    allowedHeaders = "*",
+    methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, RequestMethod.OPTIONS}
+)
 public class ProjectController {
 
     @Autowired
